@@ -5,9 +5,9 @@
 | Property | Value |
 | --- | --- |
 | Product | Kovan |
-| Document version | 0.9 |
-| Date | 2026-12-26 |
-| Status | Consolidated draft — pending Phase 2 baseline review |
+| Document version | 1.0 |
+| Date | 2026-12-27 |
+| Status | Approved requirements baseline — Phase 2.10 |
 | Target release | MVP v1.0.0 |
 | Owner | Project developer |
 
@@ -15,7 +15,7 @@ This backlog translates approved requirements into user-value work and engineeri
 
 **Baseline:** [Project Charter](01-project-charter.md). Companion documents: [Software Requirements Specification](02-software-requirements-specification.md), [Product Backlog](03-product-backlog.md), [Requirements Traceability Matrix](04-requirements-traceability-matrix.md).
 
-Previously approved product and requirements decisions are retained. This consolidation is not proof of implementation, verification, production readiness, or user research. Newly proposed details are explicitly marked; resolve open decisions before the affected work enters development.
+Approved by the project developer on 2026-12-27. Requirements Baseline v1.0 records the agreed product behavior and scope; implementation, verification, production readiness, and external stakeholder validation are not established. Proposed verification candidates and unresolved design decisions remain explicitly marked. Resolve the applicable gaps before the affected work is Ready. The document version is independent of the software release version.
 
 ## 1. Work hierarchy and identification
 
@@ -167,19 +167,19 @@ Priorities: Must for validated MVP v1.0.0; Should for important post-MVP work; C
 
 ## 4. User stories and technical enabler rationale
 
-All US records use the user-value format. For TE records the objective and linked requirements express engineering value. The RTM contains the authoritative cross-reference draft.
+All US records use the user-value format. For TE records the objective and linked requirements express engineering value. The RTM contains the approved baseline cross-references; criterion-level verification remains subject to refinement.
 
 | ID | Story or enabler objective | Source requirements |
 | --- | --- | --- |
 | TE-SYS-001 | Implement initialize solution and persistence boundaries to satisfy the linked quality, reliability or delivery objectives. | SR-EXE-001, SR-SYS-001 |
 | TE-OPS-001 | Implement reproducible local development environment to satisfy the linked quality, reliability or delivery objectives. | SR-OPS-001, SR-OPS-003 |
 | US-APP-001 | As a technical administrator, I want to register independent client applications, so that I can share the platform without mixing ownership. | SR-APP-004 |
-| US-SEC-001 | As a integration developer, I want to authenticate my application with its own API key, so that I can submit jobs securely. | SR-SEC-001 |
+| US-SEC-001 | As an integration developer, I want to authenticate my application with its own API key, so that I can submit jobs securely. | SR-SEC-001 |
 | US-SEC-002 | As a client application developer, I want to access only my authorized resources and handlers, so that I can keep other applications' jobs private. | SR-SEC-002 |
 | US-JOB-001 | As a backend developer, I want to submit background jobs through a REST API, so that I can offload work without blocking requests. | SR-APP-001, SR-JOB-001, SR-SYS-004 |
 | US-JOB-002 | As a backend developer, I want to receive clear validation errors, so that I can avoid creating invalid work. | SR-EXE-001, SR-JOB-001, SR-SEC-002 |
 | US-JOB-003 | As a backend developer, I want to view the current status of my jobs, so that I can track their progress. | SR-JOB-002 |
-| US-JOB-004 | As a integration developer, I want to submit jobs idempotently, so that I can retry uncertain API requests without creating duplicates. | SR-JOB-001, SR-REL-002, SR-SEC-002 |
+| US-JOB-004 | As an integration developer, I want to submit jobs idempotently, so that I can retry uncertain API requests without creating duplicates. | SR-JOB-001, SR-REL-002, SR-SEC-002 |
 | US-SCH-001 | As a backend developer, I want to schedule a job immediately, so that I can process work as soon as capacity is available. | SR-SCH-001 |
 | US-SCH-002 | As a backend developer, I want to schedule a background job for future execution, so that I can automate time-dependent tasks. | SR-SCH-001 |
 | US-SCH-003 | As a backend developer, I want to schedule a recurring job, so that I can automate repeated tasks. | SR-SCH-001 |
@@ -217,18 +217,18 @@ All US records use the user-value format. For TE records the objective and linke
 | US-JOB-006 | As a backend developer, I want to cancel eligible jobs, so that I can avoid unnecessary work. | SR-JOB-003 |
 | US-SCH-004 | As a backend developer, I want to pause and resume recurring jobs, so that I can control future occurrences. | SR-SCH-001 |
 | US-SCH-005 | As a backend developer, I want to configure scheduling policies, so that I can control misfires and overlapping executions. | SR-SCH-001 |
-| US-REL-002 | As a operator, I want to manually retry failed work, so that I can recover after correcting a problem. | SR-JOB-003 |
-| US-REL-003 | As a operator, I want to inspect and replay dead-letter jobs, so that I can recover failed jobs under safe policies. | SR-REL-003 |
+| US-REL-002 | As an operator, I want to manually retry failed work, so that I can recover after correcting a problem. | SR-JOB-003 |
+| US-REL-003 | As an operator, I want to inspect and replay dead-letter jobs, so that I can recover failed jobs under safe policies. | SR-REL-003 |
 | US-WRK-002 | As a DevOps engineer, I want to monitor worker availability, so that I can detect unhealthy capacity. | SR-WRK-002 |
-| US-SEC-003 | As a administrator, I want to manage human roles and sign-in, so that I can control management access. | SR-SEC-003 |
-| US-APP-002 | As a administrator, I want to manage application credentials and lifecycle, so that I can respond to credential or application changes. | SR-APP-004, SR-SEC-001 |
-| US-OBS-005 | As a administrator, I want to view security audit records, so that I can investigate security events. | SR-SEC-004 |
+| US-SEC-003 | As an administrator, I want to manage human roles and sign-in, so that I can control management access. | SR-SEC-003 |
+| US-APP-002 | As an administrator, I want to manage application credentials and lifecycle, so that I can respond to credential or application changes. | SR-APP-004, SR-SEC-001 |
+| US-OBS-005 | As an administrator, I want to view security audit records, so that I can investigate security events. | SR-SEC-004 |
 | TE-OBS-002 | Implement distributed tracing to satisfy the linked quality, reliability or delivery objectives. | SR-OBS-002 |
 | US-JOB-007 | As a backend developer, I want to set job priorities, so that I can process important work sooner. | SR-WRK-001 |
 | US-SCH-006 | As a backend developer, I want to schedule continuation jobs, so that I can run dependent work after success. | SR-SCH-002 |
-| US-HTTP-001 | As a integration developer, I want to schedule permitted HTTP calls, so that I can integrate services in other languages. | SR-HTTP-001 |
-| US-OBS-006 | As a operator, I want to use a minimal management dashboard, so that I can inspect and manage supported jobs conveniently. | SR-JOB-002 |
-| US-OBS-007 | As a operator, I want to receive real-time job status updates, so that I can observe execution without repeated polling. | SR-JOB-002 |
+| US-HTTP-001 | As an integration developer, I want to schedule permitted HTTP calls, so that I can integrate services in other languages. | SR-HTTP-001 |
+| US-OBS-006 | As an operator, I want to use a minimal management dashboard, so that I can inspect and manage supported jobs conveniently. | SR-JOB-002 |
+| US-OBS-007 | As an operator, I want to receive real-time job status updates, so that I can observe execution without repeated polling. | SR-JOB-002 |
 | US-SCH-007 | As a backend developer, I want to schedule in supported time zones, so that I can express local-time business schedules. | SR-SCH-001 |
 | TE-OPS-005 | Implement .NET client SDK to satisfy the linked quality, reliability or delivery objectives. | SR-APP-003 |
 | TE-OBS-003 | Implement advanced metrics visualization to satisfy the linked quality, reliability or delivery objectives. | SR-OBS-001, SR-SYS-005 |
@@ -344,11 +344,11 @@ Then at most one occurrence execution exists.
 
 ### US-JOB-004 — Submit jobs idempotently
 
-As a integration developer, I want to submit jobs idempotently, so that I can retry uncertain API requests without creating duplicates.
+As an integration developer, I want to submit jobs idempotently, so that I can retry uncertain API requests without creating duplicates.
 
 - Priority: Must Have; target: MVP v1.0.0 (M06)
 - Dependencies: US-JOB-001, US-SEC-002
-- Traceability: BR-JOB-006, BR-JOB-007, UC-21
+- Traceability: FR-JOB-011, BR-JOB-006, BR-JOB-007, UC-21
 - Verification references: TC-JOB-001, TC-JOB-002, TC-JOB-003, TC-PROP-JOB-007
 - Status: Not Started; Ready gate pending
 
@@ -376,6 +376,25 @@ When they use the same key
 Then both may independently create jobs.
 ```
 
+**AC-04**
+
+```gherkin
+Given concurrent submissions with the same scoped key
+When equivalent requests are processed
+Then at most one job is created and the same submission reference is returned.
+```
+
+For conflicting requests, only the winning fingerprint may create the job; the other returns 409 Conflict.
+
+**AC-05**
+
+```gherkin
+Given a committed submission with a valid retained idempotency key
+When the API process is restarted and the equivalent request is submitted within retention
+Then the original reference is returned with no duplicate records.
+```
+
+Replay remains authenticated and authorized. Fingerprint normalization, expiry mechanics, key limits and atomic uniqueness remain design decisions under GAP-009.
 
 ### US-REL-001 — Recover automatically from retryable failures
 
@@ -653,7 +672,7 @@ Then Kovan does not claim that the handler stopped or immediately start an unsaf
 ```gherkin
 Given uncertain termination
 When the outcome is evaluated
-Then diagnostics are persisted and recovery policy governs further action.
+Then unresolved diagnostics are durably persisted, unsafe retries and overlapping executions are blocked, and safe recovery policy governs further action.
 ```
 
 
@@ -680,7 +699,7 @@ Then eligible work is recovered with preserved attempt history.
 ```gherkin
 Given ambiguous external side effect or termination
 When recovery is evaluated
-Then no unsafe repeated operation occurs and unresolved diagnostics persist.
+Then no unsafe repeated operation occurs, unresolved diagnostics and containment are durable, and the unresolved execution is visible in authorized history.
 ```
 
 **AC-03**
@@ -690,6 +709,20 @@ Given an old owner returns
 When it attempts to update state
 Then stale fencing prevents mutation.
 ```
+
+### Approved behavioral constraints for TE-SCH-002 (refinement required)
+
+These requirements are binding on implementation but do not mark the item Ready or add another fully refined story:
+
+- Classify as missed only undispatched occurrences whose lateness exceeds the threshold (default 60 seconds); verify the exact boundary.
+- Under Fire Once Now, coalesce the missed set and evaluate its recovery candidate before normal due occurrences. Evaluate Skip for each, including unresolved prior work that cannot safely overlap.
+- At a 12:30 UTC restart of a five-minute schedule, coalesce the five missed occurrences between 12:05 and 12:25; evaluate 12:30 as normal due work. If the recovery is active, the 12:30 occurrence is skipped. Preserve the next normal occurrence at 12:35.
+- Persist skipped outcomes and reasons, preserve the original cron cadence, and prevent repeated or concurrent materialization of the same recovery event.
+- Resolve recovery identity, atomic cursor changes and detailed deterministic tests before Ready (GAP-010; TC-SCH-003).
+
+### Approved behavioral constraints for TE-REL-005 / TE-REL-006 / TE-EXE-004
+
+Safe Recovery & Containment is mandatory. An uncertain outcome must survive process restart, remain visible in authorized execution history, and block unsafe retry/overlap. Fencing protects the platform's writes; external idempotency or reconciliation may establish retry safety but lease expiry alone does not. The durable state model and recovery transitions are open design decisions (GAP-004). No manual retry dashboard, DLQ replay or new executor is introduced into MVP.
 
 ## 6. Dependency and delivery strategy
 
@@ -780,8 +813,8 @@ Lifecycle: Backlog → Refinement → Ready → In Progress → Review → Done 
 
 ## 8. Documentation and release deliverables
 
-Proposed clarification to TE-OPS-003: maintain English SRS, backlog, RTM, OpenAPI, README/setup, ERD/migrations, architecture and sequence diagrams, ADRs and demonstration instructions; keep artifacts synchronized. Proposed clarification to TE-OPS-004: produce evidence for all charter AC-01–AC-18, measured workload/scaling report, demo recordings or reproducible scenarios, security/recovery gates, and versioned release notes. No additional feature scope is implied; these make existing charter deliverables explicit. Release v1.0.0 only after all mandatory gates pass.
+Approved clarification to TE-OPS-003: maintain English SRS, backlog, RTM, OpenAPI, README/setup, ERD/migrations, architecture and sequence diagrams, ADRs and demonstration instructions; keep artifacts synchronized. Approved clarification to TE-OPS-004: produce evidence for all charter AC-01–AC-18, measured workload/scaling report, demo recordings or reproducible scenarios, security/recovery gates, and versioned release notes. No additional feature scope is implied; these make existing charter deliverables explicit. Release v1.0.0 only after all mandatory gates pass.
 
 ## 9. Change management
 
-Record change requests and traceability impact before prioritization. Do not add unapproved features to implementation scope. Review sources, dependencies, business rules, data model/constraints and verification; approve, defer or reject. Update affected SRS/backlog/RTM records consistently and preserve IDs. Phase 2.10 establishes baseline after review.
+Record change requests and traceability impact before prioritization. Do not add unapproved features to implementation scope. Review sources, dependencies, business rules, data model/constraints and verification; approve, defer or reject. Update affected SRS/backlog/RTM records consistently and preserve IDs. The project developer approved Requirements Baseline v1.0 on 2026-12-27. All 61 items retain their original priority and remain Not Started. The 13 initially detailed items are not automatically Ready; the remaining 29 Must items require detailed refinement before development. Use controlled baseline revisions for behavior, scope and quality-target changes.

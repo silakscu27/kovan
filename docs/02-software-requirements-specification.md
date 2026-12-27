@@ -5,9 +5,9 @@
 | Property | Value |
 | --- | --- |
 | Product | Kovan |
-| Document version | 0.9 |
-| Date | 2026-12-26 |
-| Status | Consolidated draft — pending Phase 2 baseline review |
+| Document version | 1.0 |
+| Date | 2026-12-27 |
+| Status | Approved requirements baseline — Phase 2.10 |
 | Target release | MVP v1.0.0 |
 | Owner | Project developer |
 
@@ -15,7 +15,7 @@ This SRS specifies the intended observable behavior, quality targets, domain inv
 
 **Baseline:** [Project Charter](01-project-charter.md). Companion documents: [Software Requirements Specification](02-software-requirements-specification.md), [Product Backlog](03-product-backlog.md), [Requirements Traceability Matrix](04-requirements-traceability-matrix.md).
 
-Previously approved product and requirements decisions are retained. This consolidation is not proof of implementation, verification, production readiness, or user research. Newly proposed details are explicitly marked; resolve open decisions before the affected work enters development.
+Approved by the project developer on 2026-12-27. Requirements Baseline v1.0 records the agreed product behavior and scope; implementation, verification, production readiness, and external stakeholder validation are not established. Proposed verification candidates and unresolved design decisions remain explicitly marked. Resolve the applicable gaps before the affected work is Ready. The document version is independent of the software release version.
 
 ## 1. Purpose, scope and system context
 
@@ -129,7 +129,7 @@ IDs remain stable: FR/NFR/SR/BR/US/TE + module + sequence. Business objectives u
 
 ## 4. Functional requirements
 
-Catalogue: **91 requirements** (Must: 63, Should: 19, Could: 9).
+Catalogue: **92 requirements** (Must: 64, Should: 19, Could: 9).
 
 ### 4.1 JOB
 
@@ -145,6 +145,7 @@ Catalogue: **91 requirements** (Must: 63, Should: 19, Could: 9).
 | FR-JOB-008 | Must | SR-JOB-002 | retrieve sanitized execution attempt details. |
 | FR-JOB-009 | Should | SR-JOB-001 | update a job definition without altering historical execution snapshots. |
 | FR-JOB-010 | Should | SR-JOB-003 | cancel an eligible execution according to cancellation rules. |
+| FR-JOB-011 | Must | SR-JOB-001 | enforce application- and operation-scoped submission idempotency for requests containing a valid Idempotency-Key within the configured retention period. |
 
 ### 4.2 SCH
 
@@ -279,15 +280,29 @@ Catalogue: **91 requirements** (Must: 63, Should: 19, Could: 9).
 | Durable intake (FR-JOB-001–004, FR-MSG-003) | An acknowledged job must survive process failure | Valid authorized request returns 202 only after commit; invalid request creates no job; failed transaction rolls back all required records; broker failure does not prevent acceptance while storage/capacity suffice. |
 | Delayed jobs (FR-SCH-002,005,009) | Time-dependent tasks without blocking API | Reject a new non-future due time; no eligibility before due time; restart preserves due time and processes overdue accepted work. |
 | Recurrence (FR-SCH-003,004,007,008) | Repeated operations with durable occurrence identity | Valid supported expression produces next UTC occurrence; invalid expression creates no definition; concurrent schedulers cannot create duplicate logical occurrences. |
-| Misfire and overlap (FR-SCH-010,011) | Avoid backlog explosions and overlapping work | Coalesce missed occurrences under Fire Once Now; Skip while an earlier execution remains active; record skipped outcome and reason; maintain original cron cadence. Exact boundary ordering remains open. |
+| Misfire and overlap (FR-SCH-010,011) | Avoid backlog explosions and overlapping work | Classify an undispatched occurrence as missed only when lateness exceeds 60 seconds; coalesce missed occurrences under Fire Once Now; evaluate recovery before normal due occurrences; apply Skip to both where earlier active or unresolved unsafe work prevents overlap; record skips and preserve original cron cadence. |
 | Handler execution (FR-EXE-001–010) | Encapsulate domain logic and preserve evidence | Reject unknown/invalid/unauthorized handler submissions; create execution and actual attempts; enforce legal state transitions; timeout sends cancellation without falsely asserting termination. |
 | Reliable publication (FR-MSG-003–007) | Prevent loss across DB/broker failure window | Atomic durable dispatch intent; failure to route or confirm leaves intent pending; retry publication after interruption; ACK only after durable outcome or safe disposition; duplicate delivery is expected. |
-| Ownership and retry (FR-REL-001–010) | Handle faults without unsafe concurrent or repeated side effects | Single valid claim; stale update rejected; transient safe retries are bounded; permanent failure not retried; exhausted work finalizes as Failed when safe; uncertain outcome is contained; handler receives stable execution identity. |
+| Ownership and retry (FR-REL-001–010) | Handle faults without unsafe concurrent or repeated side effects | Single valid claim; stale update rejected; transient safe retries are bounded; permanent failure not retried; exhausted work finalizes as Failed when safe; uncertain outcome is durably contained and visible in authorized execution history; no unsafe retry or overlap; handler receives stable execution identity. |
 | Isolation (FR-APP-003, FR-SEC-001–005) | Multi-application safety | Derive scope from credentials; own access permitted; foreign identifiers disclose no details; invalid key rejected; forbidden handler rejected. |
 | Read history (FR-JOB-005–008) | Diagnose execution | Owned status/history and sanitized attempts accessible; pagination limited; empty history for an owned existing resource; read-only. |
-| Submission idempotency (BR-JOB-006, BR-JOB-007; proposed FR-JOB-011) | Safe retries after ambiguous HTTP responses | Equivalent scoped request returns original submission reference; different fingerprint returns 409; different application independent; concurrent same-key submissions create at most one job within retention. |
+| Submission idempotency (FR-JOB-011; BR-JOB-006, BR-JOB-007) | Safe retries after ambiguous HTTP responses | Equivalent scoped request returns original submission reference; different fingerprint returns 409; different application independent; concurrent same-key submissions create at most one job within retention; stored key and reference survive service restart. |
 
-Submission idempotency is an approved MVP rule, use case and story but lacks a standalone ID in the original FR catalogue. Proposed addition FR-JOB-011: “The system shall enforce application- and operation-scoped submission idempotency for requests with a valid Idempotency-Key within the documented retention period.” This is an identification reconciliation, not a new scope decision. Approve at baseline review.
+#### FR-JOB-011 — Idempotent Job Submission
+
+Priority: Must Have; target: MVP v1.0.0. Approved on 2026-12-27; adds an explicit requirement ID for already-approved behavior, not additional feature scope.
+
+**Rationale:** Prevent duplicate job creation when the client retries an ambiguous or interrupted submission while preserving independent application identity and authorization.
+
+**Acceptance criteria** (within the configured retention window, after authentication and authorization):
+
+- AC-01: Repeating an equivalent request with the same application- and operation-scoped key returns the original submission reference without creating another job.
+- AC-02: Reusing that scoped key with a different normalized request fingerprint returns HTTP 409 Conflict and creates no additional job.
+- AC-03: Different applications may use the same key independently.
+- AC-04: Concurrent equivalent requests with the same scoped key create at most one job; conflicting concurrent requests do not override that job.
+- AC-05: The persisted idempotency record and original submission reference survive process restart within the retention period.
+
+**Traceability:** SR-JOB-001, BR-JOB-006, BR-JOB-007, UC-21, US-JOB-004; TC-JOB-001, TC-JOB-002, TC-JOB-003 and proposed TC-PROP-JOB-007. Implementation Not Started; Verification Not Verified.
 
 ## 5. Domain model and behavioral rules
 
@@ -322,7 +337,7 @@ stateDiagram-v2
   Skipped --> [*]
 ```
 
-Queued denotes durable intent/eligibility; it does not imply the message is already published. Terminal states cannot be reopened automatically. Worker claim and attempt creation must be atomic with legal state/ownership updates. Recovery transitions for abandoned/uncertain work, how durable quarantine is represented, and when an earlier attempt can safely be finalized are explicit design decisions; do not infer that lease expiry stops code. Manual retry after MVP should create a new linked execution (proposal; lineage and eligibility to be defined).
+Queued denotes durable intent/eligibility; it does not imply the message is already published. Terminal states cannot be reopened automatically. Worker claim and attempt creation must be atomic with legal state/ownership updates. Safe Recovery & Containment is the approved behavioral requirement. Durably record an unresolved outcome, expose it through authorized history, and do not allow an unsafe new attempt or overlapping execution while uncertainty persists. The state diagram above intentionally omits recovery-specific transitions and containment representation; define them in Phase 3–4 before implementing recovery. Lease expiry alone does not prove execution has terminated. Manual retry after MVP should create a new linked execution (proposal; lineage and eligibility to be defined).
 
 ### 5.2 Business rules catalogue
 
@@ -343,10 +358,10 @@ Queued denotes durable intent/eligibility; it does not imply the message is alre
 | BR-SCH-003 | Only supported valid cron expressions with a calculable future occurrence are accepted. | US-SCH-003 |
 | BR-SCH-004 | MVP schedule calculation uses UTC. | US-SCH-003 |
 | BR-SCH-005 | At most one execution is materialized for a logical recurring occurrence. | TE-SCH-001 |
-| BR-SCH-006 | Detect undispatched missed occurrences using the configured misfire threshold. | TE-SCH-002 |
-| BR-SCH-007 | Fire Once Now coalesces missed occurrences into at most one recovery occurrence, subject to overlap policy. | TE-SCH-002 |
+| BR-SCH-006 | Detect an undispatched recurring occurrence as missed when current UTC time minus its due time exceeds the configured misfire threshold (60 seconds by default); an occurrence exactly at the threshold is not a misfire. | TE-SCH-002 |
+| BR-SCH-007 | Fire Once Now coalesces missed occurrences into at most one recovery occurrence per recovery evaluation, evaluated before normal due occurrences and subject to overlap policy; concurrent/repeated recovery cannot duplicate the same recovery event. | TE-SCH-002 |
 | BR-SCH-008 | Continue the original cron cadence after recovery. | TE-SCH-002 |
-| BR-SCH-009 | Skip a new recurring occurrence when the previous execution is active (Queued, Running, RetryScheduled). | TE-SCH-002 |
+| BR-SCH-009 | Skip a recovery or normal recurring occurrence when a prior execution of the same job definition is active (Queued, Running, RetryScheduled) or an unresolved prior execution prevents safe overlap. | TE-SCH-002 |
 | BR-SCH-010 | Record a skipped occurrence with its scheduled time and reason. | TE-SCH-002 |
 | BR-SCH-011 | Overdue accepted delayed work becomes eligible after restart. | TE-SCH-001 |
 | BR-EXE-001 | Each execution belongs to exactly one job definition. | TE-EXE-003 |
@@ -367,7 +382,7 @@ Queued denotes durable intent/eligibility; it does not imply the message is alre
 | BR-REL-005 | Automatic retries keep the execution identity and create a new attempt. | US-REL-001 |
 | BR-REL-006 | Use a stable operation identity across duplicate deliveries and retries of an execution. | TE-REL-003 |
 | BR-REL-007 | Crash recovery relies on durable state and safe ownership transitions. | TE-REL-005 |
-| BR-REL-008 | Uncertain external outcomes require safe reconciliation or containment; never assume success or blindly retry. | TE-REL-005 |
+| BR-REL-008 | Recover only when retry is established as safe. If the outcome or termination of a previous attempt remains uncertain, durably contain the execution, preserve diagnostics and expose unresolved status in authorized history; do not assume success/failure, start unsafe attempts or permit unsafe overlap. | TE-REL-005 |
 | BR-REL-009 | When attempts are exhausted, record terminal Failed if safe to finalize. | TE-REL-006 |
 | BR-MSG-001 | Persist eligible dispatch intent atomically with the associated execution transition. | TE-REL-001 |
 | BR-MSG-002 | Mark publication complete only after broker acceptance and successful routing. | TE-MSG-002 |
@@ -394,7 +409,7 @@ Queued denotes durable intent/eligibility; it does not imply the message is alre
 | --- | --- |
 | Scheduling time / cron | UTC; supported five-field cron |
 | Misfire | Fire Once Now; threshold 60 seconds |
-| Overlap | Skip when prior execution is Queued, Running or RetryScheduled |
+| Overlap | Skip when prior execution of the same definition is Queued, Running, RetryScheduled, or unresolved and unsafe to overlap |
 | Max attempts | 3 including initial; configurable up to 10 |
 | Retry initial delay / multiplier / cap | 5 seconds / 2 / 300 seconds |
 | Retry jitter | Bounded ±20%; final delay capped at maximum |
@@ -407,9 +422,11 @@ Queued denotes durable intent/eligibility; it does not imply the message is alre
 | Execution mode | Internal registered handlers |
 | Authorization | Deny by default |
 
-Configuration is subject to review and validation. Retry delay for retry index r (one-based): base = min(cap, initial × multiplier^(r−1)); apply bounded jitter and clamp to cap. Without jitter, maximum four attempts and 5-second initial delay imply three retries at 5, 10, and 20 seconds. Persist calculated retry time, do not recalculate after restart. Failure classification distinguishes transient retryable, permanent non-retryable, and uncertain. Timeout requests cancellation; it does not forcibly terminate a handler. Fencing rejects stale platform writes, not external side effects. Retry only when termination or safe idempotent/reconciled execution is established.
+Configuration is subject to review and validation. Retry delay for retry index r (one-based): base = min(cap, initial × multiplier^(r−1)); apply bounded jitter and clamp to cap. Without jitter, maximum four attempts and 5-second initial delay imply three retries at 5, 10, and 20 seconds. Persist calculated retry time, do not recalculate after restart. Failure classification distinguishes transient retryable, permanent non-retryable, and uncertain. Timeout requests cancellation; it does not forcibly terminate a handler. Fencing rejects stale platform writes, not external side effects. Retry only when safety is established, not merely because a lease has expired or cancellation was requested. For example, reconciliation may establish that the side effect did not occur and the earlier attempt can no longer act, or a valid external idempotency guarantee may make repetition safe; also account for concurrent execution and all side effects. If safety cannot be established, durably contain the unresolved execution, keep authorized diagnostic history, and prevent unsafe overlap until resolved. The MVP does not promise an interactive manual recovery interface or exactly-once external effects.
 
-For recurrence, a missed run is one past the misfire threshold. Fire Once Now creates at most one recovery execution for missed occurrences, unless overlap policy skips. A normal due occurrence at restart and the exact boundary between missed and due require explicit ordering and deterministic tests (see RTM gaps). Steady-state schedule must continue on the original cron cadence. An overdue delayed job is recovered rather than skipped by recurring policy.
+**Approved recovery-first scheduling behavior:** At a recovery evaluation, use one UTC evaluation time, classify undispatched occurrences with lateness strictly greater than 60 seconds (default threshold) as missed, and treat occurrences due but not beyond the threshold as normal due occurrences. Fire Once Now coalesces the missed set into one recovery candidate before evaluating normal due occurrences. Apply Skip independently to each candidate against prior active or unsafe unresolved work of the same job definition; persist skipped occurrences with scheduled time and reason. Process normal due occurrences in scheduled order. Preserve the original cron cadence; the recovery time does not become a new recurring origin. Persist the recovery/cursor changes consistently and prevent duplicate recovery materialization. The exact identity, atomic storage model and coalesced-occurrence metadata are design decisions.
+
+Example: for a five-minute schedule, the scheduler restarts at 12:30 UTC with undispatched occurrences at 12:05, 12:10, 12:15, 12:20, 12:25 and 12:30 UTC. The first five are coalesced into one recovery candidate; the 12:30 occurrence is normal due work. Evaluate recovery first. If it is active when 12:30 is evaluated, skip the normal occurrence; if a previous execution is already active, skip both as applicable. The next normal due time remains 12:35 UTC. An overdue delayed job is recovered rather than skipped by recurring policy.
 
 ### 5.4 Idempotency scopes and durable delivery
 
@@ -731,9 +748,9 @@ External actors include client applications, trusted technical administrators, o
 - IS-03: Read pending outbox entries, publish persistent message, confirm acceptance/routing, record completion; tolerate crash-induced republish.
 - IS-04: Receive message, validate state/eligibility, atomically claim and record attempt; resolve registered handler, execute and persist outcome before ACK.
 - IS-05: Classify failed attempt; if safe and attempts remain, persist next retry and state; otherwise terminal failure or containment.
-- IS-06: Identify expired ownership, fence stale updates; recover only safe eligible executions, preserve unresolved outcomes.
+- IS-06: Identify expired ownership, fence stale updates; recover only safe eligible executions. Durably contain an uncertain outcome with visible sanitized history and deny unsafe retry and overlap until resolved.
 - IS-07: Inspect current durable state on redelivery; terminal duplicate is ACKed without handler invocation.
-- IS-08: Reconcile missed schedules, coalesce with Fire Once Now, apply Skip, persist skipped outcome and original schedule continuity.
+- IS-08: Classify missed occurrences using the strict lateness threshold, coalesce them with Fire Once Now, evaluate the recovery candidate before normal due occurrences, apply Skip to each candidate, persist skipped outcomes and retain original schedule continuity.
 - IS-09: Signal cooperative cancellation and grace handling, distinguish timeout from confirmed termination.
 - IS-10: Stop new claims on shutdown; safely settle active work or leave durable recovery path.
 
@@ -759,8 +776,12 @@ The RTM links business/stakeholder objectives, functional and non-functional req
 
 ## 10. Open decisions and change control
 
-See RTM gap register. Key decisions include uncertainty representation and recovery transition, exact cron/misfire boundary ordering, idempotency fingerprint/retention semantics, provisioning and operational trust, API contracts, process boundaries, storage constraints, dependencies and benchmark protocol. All new IDs and clarifications are proposals pending Phase 2.10 review; architecture decisions go into ADRs in Phase 3. No requirement is claimed implemented or verified in this SRS.
+See RTM gap register. Uncertainty containment and recovery-first scheduling are approved behaviors; their concrete state representation, recovery identity, ownership transitions, storage design and test protocols remain open. Other decisions include idempotency fingerprint/retention mechanics, provisioning and operational trust, API contracts, process boundaries, storage constraints, dependencies and benchmark protocol. Architecture decisions go into ADRs; open decisions block the relevant work from Ready. No requirement is claimed implemented or verified in this SRS.
 
 ## 11. Approval
 
-Phase 2.1–2.8 decisions were accepted in the planning conversation. This consolidated SRS awaits reconciliation review and baseline approval. Phase 2.10 is the requirements review and baseline quality gate.
+Phase 2.1–2.8 decisions and the Phase 2.10 eight-item requirements baseline quality gate were approved by the project developer. The developer additionally approved Safe Recovery & Containment and recovery-first misfire/overlap behavior on 2026-12-27. The existing submission idempotency behavior is now explicitly identified as FR-JOB-011; the 23-use-case catalogue contains 10 Must, 11 Should and 2 Could. The approved MVP scope is unchanged.
+
+Requirements Baseline v1.0 is approved for architecture and design. Detailed criterion-level verification, stakeholder validation and relevant open technical decisions remain outstanding; they must not be mistaken for release readiness.
+
+Document changes after baseline: 1.1 for a minor approved revision, 2.0 for a major approved revision. Correct editorial errors through normal documentation commits; changes to behavior, scope or quality targets require impact analysis and a recorded decision. Preserve stable IDs and synchronize the associated charter, backlog and RTM as applicable.

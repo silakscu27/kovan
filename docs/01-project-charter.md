@@ -10,7 +10,8 @@
 | Root namespace | `Kovan` |
 | Document version | 1.0 |
 | Date | 2026-12-25 |
-| Status | Planning baseline — pending document review |
+| Status | Approved planning baseline |
+| Baseline approval date | 2026-12-27 |
 | Owner | Project developer |
 | Target release | v1.0.0 (validated MVP) |
 
@@ -258,4 +259,4 @@ Use semantic versioning. Development milestones use v0.x releases. Publish v1.0.
 
 ## 20. Approval
 
-The product vision, target users, multi-application model, hybrid execution direction, scope, MVP priorities, policies, milestones, release strategy and project name were selected during project planning. This consolidated charter awaits review before becoming the approved planning baseline.
+The product vision, target users, multi-application model, hybrid execution direction, scope, MVP priorities, policies, milestones, release strategy and project name were selected during project planning. The project developer approved the planning scope and Requirements Baseline v1.0 on 2026-12-27. The approved details are maintained in the [SRS](02-software-requirements-specification.md), [Product Backlog](03-product-backlog.md) and [RTM](04-requirements-traceability-matrix.md). The charter is the planning reference; no software release or verification is implied.

@@ -5,17 +5,17 @@
 | Property | Value |
 | --- | --- |
 | Product | Kovan |
-| Document version | 0.9 |
-| Date | 2026-12-26 |
-| Status | Consolidated draft — pending Phase 2 baseline review |
+| Document version | 1.0 |
+| Date | 2026-12-27 |
+| Status | Approved requirements baseline — Phase 2.10 |
 | Target release | MVP v1.0.0 |
 | Owner | Project developer |
 
-The RTM is a bidirectional draft: source → requirement → backlog/use case/rule → planned verification, and reverse. It separates linkage coverage from implementation and evidence coverage.
+The RTM is the approved bidirectional requirements baseline matrix: source → requirement → backlog/use case/rule → planned verification, and reverse. It separates linkage coverage from implementation and evidence coverage.
 
 **Baseline:** [Project Charter](01-project-charter.md). Companion documents: [Software Requirements Specification](02-software-requirements-specification.md), [Product Backlog](03-product-backlog.md), [Requirements Traceability Matrix](04-requirements-traceability-matrix.md).
 
-Previously approved product and requirements decisions are retained. This consolidation is not proof of implementation, verification, production readiness, or user research. Newly proposed details are explicitly marked; resolve open decisions before the affected work enters development.
+Approved by the project developer on 2026-12-27. Requirements Baseline v1.0 records the agreed product behavior and scope; implementation, verification, production readiness, and external stakeholder validation are not established. Proposed verification candidates and unresolved design decisions remain explicitly marked. Resolve the applicable gaps before the affected work is Ready. The document version is independent of the software release version.
 
 ## 1. Record and lifecycle standard
 
@@ -84,6 +84,7 @@ Priority and target release inherit the SRS. Implementation status is Not Starte
 | FR-JOB-008 | SR-JOB-002 | Must | US-OBS-002 | TC-SEC-002, TC-PROP-OBS-003 |
 | FR-JOB-009 | SR-JOB-001 | Should | US-JOB-005 | Deferred |
 | FR-JOB-010 | SR-JOB-003 | Should | US-JOB-006 | Deferred |
+| FR-JOB-011 | SR-JOB-001 | Must | US-JOB-004 | TC-JOB-001, TC-JOB-002, TC-JOB-003, TC-PROP-JOB-007 |
 | FR-SCH-001 | SR-SCH-001 | Must | US-SCH-001 | TC-PROP-SCH-005 |
 | FR-SCH-002 | SR-SCH-001 | Must | US-SCH-002 | TC-SCH-001, TC-SCH-004 |
 | FR-SCH-003 | SR-SCH-001 | Must | US-SCH-003 | TC-SCH-002, TC-SCH-003, TC-PROP-SCH-006 |
@@ -291,7 +292,7 @@ Priority and target release inherit the SRS. Implementation status is Not Starte
 | US-JOB-001 | SR-APP-001, SR-JOB-001, SR-SYS-004 | FR-JOB-001, FR-JOB-002, FR-JOB-004 | — | TC-REL-001, TC-REL-002, TC-PROP-JOB-004 |
 | US-JOB-002 | SR-EXE-001, SR-JOB-001, SR-SEC-002 | FR-JOB-003, FR-EXE-003, NFR-SEC-006, BR-JOB-003 | — | TC-PROP-JOB-005 |
 | US-JOB-003 | SR-JOB-002 | FR-JOB-005, FR-JOB-006 | UC-10 | TC-PROP-JOB-006 |
-| US-JOB-004 | SR-JOB-001, SR-REL-002, SR-SEC-002 | BR-JOB-006, BR-JOB-007 | UC-21 | TC-JOB-001, TC-JOB-002, TC-JOB-003, TC-PROP-JOB-007 |
+| US-JOB-004 | SR-JOB-001, SR-REL-002, SR-SEC-002 | FR-JOB-011, BR-JOB-006, BR-JOB-007 | UC-21 | TC-JOB-001, TC-JOB-002, TC-JOB-003, TC-PROP-JOB-007 |
 | US-SCH-001 | SR-SCH-001 | FR-SCH-001, BR-SCH-001 | UC-02 | TC-PROP-SCH-005 |
 | US-SCH-002 | SR-SCH-001 | FR-SCH-002, FR-SCH-005, BR-SCH-002 | UC-03 | TC-SCH-001, TC-SCH-004 |
 | US-SCH-003 | SR-SCH-001 | FR-SCH-003, FR-SCH-004, BR-SCH-003, BR-SCH-004 | UC-04 | TC-SCH-002, TC-SCH-003, TC-PROP-SCH-006 |
@@ -352,7 +353,7 @@ Priority and target release inherit the SRS. Implementation status is Not Starte
 | --- | --- | --- | --- |
 | Business | BR-SYS-001, BR-SYS-003 | BR-SYS-003 | BR-SYS-001, BR-SYS-003, BR-SYS-006 |
 | Stakeholder | SR-SCH-001, SR-REL-002 | SR-REL-002 | SR-JOB-001, SR-SEC-002, SR-REL-002 |
-| Functional | FR-SCH-002, FR-SCH-005, FR-SCH-009 | FR-MSG-003, FR-MSG-006, FR-JOB-004 | Proposed FR-JOB-011 (not counted in catalogue), FR-JOB-001, FR-JOB-004 |
+| Functional | FR-SCH-002, FR-SCH-005, FR-SCH-009 | FR-MSG-003, FR-MSG-006, FR-JOB-004 | FR-JOB-011, FR-JOB-001, FR-JOB-004 |
 | Business rules | BR-SCH-002, BR-SCH-011 | BR-JOB-004, BR-MSG-001, BR-MSG-005 | BR-JOB-006, BR-JOB-007 |
 | Use case / scenario | UC-03, IS-01 | UC-02, IS-03 | UC-21 |
 | Work item | US-SCH-002, TE-SCH-001 | TE-REL-001, TE-MSG-002 | US-JOB-004 |
@@ -360,6 +361,18 @@ Priority and target release inherit the SRS. Implementation status is Not Starte
 | Planned verification | TC-SCH-001, TC-SCH-004 | TC-REL-001, TC-REL-002, TC-MSG-002 | TC-JOB-001–003, TC-PROP-JOB-007 |
 | Implementation | Not Started | Not Started | Not Started |
 | Verification | Not Verified | Not Verified | Not Verified |
+
+### 7.2 FR-JOB-011 criterion-level planned mapping
+
+| Acceptance criterion (SRS FR-JOB-011) | Candidate verification |
+| --- | --- |
+| AC-01 Equivalent scoped replay | TC-JOB-001 |
+| AC-02 Conflicting request rejected | TC-JOB-002 |
+| AC-03 Independent application scopes | TC-JOB-003 |
+| AC-04 Concurrent equivalent/conflicting requests | TC-PROP-JOB-007 |
+| AC-05 Restart within retention | TC-PROP-JOB-007 |
+
+All tests remain Not Run; proposed identifiers are candidate tests, not accepted detailed verification designs. Finalize criterion-level mappings during refinement.
 
 ## 8. Initial verification catalogue
 
@@ -372,7 +385,7 @@ Initial catalogue contains **35 scenarios**, with status Not Run. These are plan
 | TC-JOB-003 | Reuse key across independent applications; accept independently. | Not Run |
 | TC-SCH-001 | Verify delayed work cannot start before due time. | Not Run |
 | TC-SCH-002 | Concurrent recurring materialization creates at most one occurrence execution. | Not Run |
-| TC-SCH-003 | Missed occurrences coalesce and overlap skips are recorded; cadence remains unchanged. | Not Run |
+| TC-SCH-003 | Verify lateness at/beyond 60 s, coalesced recovery evaluated before normal due occurrence, Skip for prior active or unsafe unresolved execution, persisted skip reason and cursor continuity. At 12:30 restart, coalesce 12:05–12:25; evaluate 12:30 separately, skip if recovery active, retain 12:35. Repeat/concurrent recovery shall not duplicate the recovery event. | Not Run |
 | TC-SCH-004 | Restart with persisted delayed and recurring schedules; recover due work without loss. | Not Run |
 | TC-EXE-001 | Race two workers for one eligible execution; one valid claim and attempt. | Not Run |
 | TC-EXE-002 | Reject the previous owner's stale outcome and renewal after ownership changes. | Not Run |
@@ -385,7 +398,7 @@ Initial catalogue contains **35 scenarios**, with status Not Run. These are plan
 | TC-REL-004 | Permanent failure produces terminal failure without automatic retry. | Not Run |
 | TC-REL-005 | Reach attempt limit; verify terminal failure and no additional retry. | Not Run |
 | TC-REL-006 | Crash worker; recover an eligible safely recoverable execution. | Not Run |
-| TC-REL-007 | Induce uncertain outcome; preserve diagnostics, reject unsafe retry. | Not Run |
+| TC-REL-007 | Induce uncertain outcome or termination, including expired lease; persist containment and diagnostics across restart, expose only authorized sanitized history, reject unsafe retry and overlapping execution until safety is established. | Not Run |
 | TC-REL-008 | Reconcile accepted job IDs after defined process and broker interruptions; no loss. | Not Run |
 | TC-REL-009 | Kill one of multiple workers; other workers continue and eligible work recovers. | Not Run |
 | TC-REL-010 | Restart API and scheduler with healthy dependencies; measure readiness and resumption. | Not Run |
@@ -415,7 +428,7 @@ Initial catalogue contains **35 scenarios**, with status Not Run. These are plan
 | TC-PROP-JOB-004 | US-JOB-001 | Submit valid job; assert 202 with durable ID and required records; invalid persistence cannot return acceptance. | Proposed / Not Run |
 | TC-PROP-JOB-005 | US-JOB-002 | Exercise malformed, oversized, unknown and forbidden handler payloads; assert rejection and no records. | Proposed / Not Run |
 | TC-PROP-JOB-006 | US-JOB-003 | Retrieve authorized status and definition; check timestamps and nonexistent/foreign ID behavior. | Proposed / Not Run |
-| TC-PROP-JOB-007 | US-JOB-004 | Race equivalent and conflicting scoped-key requests; assert one record; test retention boundary. | Proposed / Not Run |
+| TC-PROP-JOB-007 | US-JOB-004 | Race equivalent and conflicting scoped-key requests; assert one job and stable reference or 409; restart after commit and replay within retention; test documented retention boundary. | Proposed / Not Run |
 | TC-PROP-SCH-005 | US-SCH-001 | Verify immediate eligibility after commit and processing when capacity is available. | Proposed / Not Run |
 | TC-PROP-SCH-006 | US-SCH-003 | Validate valid/invalid cron and UTC next occurrence, including no calculable future occurrence. | Proposed / Not Run |
 | TC-PROP-SCH-007 | TE-SCH-001 | Advance controlled clock to due boundary; ensure persisted cursor, no early work or duplicate materialization. | Proposed / Not Run |
@@ -469,45 +482,45 @@ When promoting proposals, finalize stable TC IDs by module, test levels, precond
 
 ## 10. Coverage and gap analysis
 
-Denominator is the enumerated Must functional and non-functional requirements only (108 = 63 FR + 45 NFR). Rules and business/stakeholder records are separately counted; no double-counting. Coverage of a link does not mean full verification-design coverage or completion.
+Denominator is the enumerated Must functional and non-functional requirements only (109 = 64 FR + 45 NFR). Rules and business/stakeholder records are separately counted; no double-counting. Coverage of a link does not mean full verification-design coverage or completion.
 
 | Measure | Numerator / denominator | Result |
 | --- | --- | --- |
 | Business objectives linked to stakeholder requirements | 7 / 7 | 100% |
-| Stakeholder requirements linked to backlog (all releases) | 30 / 30 | 100% draft linkage |
-| Must FR/NFR linked to backlog | 108 / 108 | 100% draft linkage |
-| Must FR/NFR with original test candidate at primary-item level | 77 / 108 | 71.3% candidate linkage, not full criterion coverage |
-| Must FR/NFR with original or proposed test candidate | 108 / 108 | 100.0% draft candidate linkage |
+| Stakeholder requirements linked to backlog (all releases) | 30 / 30 | 100% baseline structural linkage |
+| Must FR/NFR linked to backlog | 109 / 109 | 100% baseline structural linkage |
+| Must FR/NFR with original test candidate at primary-item level | 78 / 109 | 71.6% candidate linkage, not full criterion coverage |
+| Must FR/NFR with original or proposed test candidate | 109 / 109 | 100.0% candidate linkage |
 | Confirmed complete verification design coverage | Not established | Review each acceptance criterion |
-| Implemented coverage | 0 / 108 | 0% |
-| Verified coverage | 0 / 108 | 0% |
+| Implemented coverage | 0 / 109 | 0% |
+| Verified coverage | 0 / 109 | 0% |
 | MVP backlog items with initial detailed scenarios | 13 / 42 | 31.0% |
 
-No runtime verification has occurred. All FR/NFR rows have draft primary backlog associations and all rules have a work item. This automated reference check establishes structural linkage only. Review causal validity, multi-item prerequisites, scenario completeness and proposed changes before baseline.
+No runtime verification has occurred. All FR/NFR rows have primary backlog associations and all rules have a work item. Structural linkage is complete, not proof of test completeness. Refine causal validity, multi-item prerequisites and criterion-level scenario coverage before the affected work is Ready; retain the 32 proposed candidates as proposed, not confirmed test designs.
 
 ### 10.1 Gap register and resolution plan
 
 | ID | Gap / decision | Impact | Owner / resolution gate | Status |
 | --- | --- | --- | --- | --- |
 | GAP-001 | 29 Must backlog items require detailed refinement | Ready gate | Developer; before relevant implementation | Open |
-| GAP-002 | Clarify TE-OPS-003/004 documentation deliverables and release evidence | Charter D01–D11, AC-16–18 | Developer; Phase 2.10 review | Proposed |
-| GAP-003 | Reconcile every FR/NFR/rule row against complete criterion-level verification and dependencies | Verification design | Developer; baseline and refinement | Draft links produced; review open |
-| GAP-004 | Durable uncertain outcome/abandoned execution representation and recovery transition | BR-EXE-009, BR-REL-008; unsafe repeat risk | Developer; Phase 3–4 before recovery | Open, release blocking if unresolved |
+| GAP-002 | Clarify TE-OPS-003/004 documentation deliverables and release evidence | Charter D01–D11, AC-16–18 | Developer; Phase 2.10 review | Resolved at requirements level; deliverables pending |
+| GAP-003 | Reconcile each FR/NFR/rule against complete criterion-level verification and dependencies | Verification design | Developer; before affected item is Ready | Structural links accepted; detailed design open |
+| GAP-004 | Durable uncertain outcome/abandoned execution representation and recovery transition | BR-EXE-009, BR-REL-008; unsafe repeat risk | Developer; Phase 3–4 before recovery | Behavior approved: Safe Recovery & Containment; state design open; release blocking if unresolved |
 | GAP-005 | No execution evidence, CI, benchmark or recovery results | All Must requirements | Developer; M08 release gate | Open |
-| GAP-006 | Shared BR prefix for business objective/domain rule | Identification ambiguity | Developer; record type clarification in SRS | Proposed clarification |
+| GAP-006 | Shared BR prefix for business objective/domain rule | Identification ambiguity | Developer; record type clarification in SRS | Resolved by explicit record-type convention |
 | GAP-007 | Feature-level IDs not allocated | Hierarchy convention | Developer; before detailed feature tracking if needed | Open |
-| GAP-008 | Submission idempotency lacks dedicated original FR ID; proposed FR-JOB-011 | BR-JOB-006/007, UC-21, US-JOB-004 | Developer; Phase 2.10 approve identification reconciliation | Proposed |
+| GAP-008 | Submission idempotency lacked a dedicated original FR ID | BR-JOB-006/007, UC-21, US-JOB-004 | Developer; Phase 2.10 | Resolved: FR-JOB-011 approved and mapped |
 | GAP-009 | Exact idempotency request normalization, concurrent replay, expiry/reuse and key limits | API, unique constraint and safe replay | Developer; API/data model design before US-JOB-004 | Open |
-| GAP-010 | Misfire threshold edge, normal occurrence at restart, coalesced identity and overlap ordering | Scheduler correctness | Developer; scheduling design before TE-SCH-002 | Open |
+| GAP-010 | Misfire threshold edge, normal occurrence at restart, coalesced identity and overlap ordering | Scheduler correctness | Developer; scheduling design before TE-SCH-002 | Behavior approved (strict threshold, recovery first, Skip, cadence); recovery identity and atomic cursor design open |
 | GAP-011 | Trusted application provisioning and operational access; API fields, pagination/sorting, errors | Authentication, API contract and scope | Developer; API design and M02/M07 | Open |
 | GAP-012 | Benchmark protocol, sustained vs finite workloads, hardware capacity, eligibility/dispatch latency measurement | Measurable NFRs | Developer; before performance testing | Proposed clarification / Open |
-| GAP-013 | Catalogue count discrepancy: 23 use cases include 10 Must, 11 Should, 2 Could; earlier summary mentioned 11 detailed MVP use cases | Documentation | Developer; Phase 2.10 confirm catalogue | Proposed correction |
-| GAP-014 | Explicit standalone requirement IDs for lease renewal/fencing, skipped recording and pagination may improve direct traceability | FR and rule traceability | Developer; Phase 2.10 review, retain approved rules and stories | Proposed identification review |
+| GAP-013 | Catalogue count discrepancy: 23 use cases include 10 Must, 11 Should, 2 Could | Documentation | Developer; Phase 2.10 | Resolved: corrected count approved |
+| GAP-014 | Explicit standalone requirement IDs for lease renewal/fencing, skipped recording and pagination may improve direct traceability | FR and rule traceability | Developer; refine affected requirements, retain approved rules and stories | Open identification review; existing behavior mandatory, no additional ID approved in v1.0 |
 | GAP-015 | Manual retry lineage, cancellation and DLQ replay policy | Deferred functionality | Developer; before relevant post-MVP refinement | Deferred |
 
 ### 10.2 Change impact example
 
-Proposed global uniqueness of Idempotency-Key would affect SR-JOB-001, SR-SEC-002, BR-JOB-006/007, UC-21, US-JOB-004, proposed FR-JOB-011, storage uniqueness, normalization/retention and TC-JOB-001–003 plus concurrent and migration scenarios. Reject as default for Kovan: distinct applications should use the same key independently, and global uniqueness introduces cross-application interference. Actual database constraint depends on design; candidate unique scope is (ApplicationId, Operation, IdempotencyKey) while retained, not global key alone.
+Proposed global uniqueness of Idempotency-Key would affect SR-JOB-001, SR-SEC-002, BR-JOB-006/007, UC-21, US-JOB-004, FR-JOB-011, storage uniqueness, normalization/retention and TC-JOB-001–003 plus concurrent and migration scenarios. Reject as default for Kovan: distinct applications should use the same key independently, and global uniqueness introduces cross-application interference. Actual database constraint depends on design; candidate unique scope is (ApplicationId, Operation, IdempotencyKey) while retained, not global key alone.
 
 ## 11. Change request process
 
@@ -526,17 +539,28 @@ Gold plating (e.g., unapproved Kubernetes autoscaling) has no backward requireme
 
 | Gate | Required condition | Current assessment |
 | --- | --- | --- |
-| GATE-RTM-001 | Approved source for each requirement | Draft links; review |
+| GATE-RTM-001 | Approved source for each requirement | Baseline sources and structural cross-references accepted |
 | GATE-RTM-002 | Every Must requirement mapped to work | Structural linkage complete |
 | GATE-RTM-003 | Every Must criterion has adequate verification design | Not established; proposals/refinement |
 | GATE-RTM-004 | Every backlog item has backward rationale | Structural linkage complete |
-| GATE-RTM-005 | Business rules mapped to work and verification | Draft links; criterion review |
-| GATE-RTM-006 | Deferred work explicitly prioritized | Draft classification complete |
+| GATE-RTM-005 | Business rules mapped to work and verification | Candidate links accepted; criterion-level review open |
+| GATE-RTM-006 | Deferred work explicitly prioritized | Baseline classification complete |
 | GATE-RTM-007 | Verified only with passing evidence | Not run; no verified records |
 | GATE-RTM-008 | No unresolved release-blocking conflict, mandatory gates pass | Not met; design and testing pending |
 
-Phase 2.10 baseline review is distinct from release validation. Approve requirement content, reconciled IDs and accepted open-design decisions before establishing the requirements baseline. No claim of readiness to publish v1.0.0.
+Phase 2.10 requirements baseline quality gate is distinct from these ongoing traceability and release-validation gates. The project developer approved the requirements baseline and remaining behavior decisions on 2026-12-27. GATE-RTM-003 and GATE-RTM-008 remain open: detailed verification design and resolution of applicable design gaps are mandatory before affected implementation/release. No claim of readiness to publish v1.0.0.
 
 ## 13. Baseline status
 
-All linkages are reviewable draft records. Implementation Not Started; Verification Not Verified; planned verification evidence Pending. Record actual commit/test run references and result dates only after execution.
+Requirements Baseline v1.0 approved by the project developer on 2026-12-27. Implementation Not Started; Verification Not Verified; planned verification evidence Pending. Record actual commit/test run references and result dates only after execution.
+
+| Configuration item | Document | Status |
+| --- | --- | --- |
+| CI-DOC-001 | [Project Charter](01-project-charter.md) | Approved planning baseline |
+| CI-DOC-002 | [SRS](02-software-requirements-specification.md) | Requirements baseline v1.0 |
+| CI-DOC-003 | [Product Backlog](03-product-backlog.md) | Requirements baseline v1.0 |
+| CI-DOC-004 | [RTM](04-requirements-traceability-matrix.md) | Requirements baseline v1.0 |
+
+Approval covers MVP/product scope, reconciled FR-JOB-011, use case catalogue counts, Safe Recovery & Containment, recovery-first scheduling with Skip and cron continuity, HTTP status standard, gap resolution plan, verification strategy and change-control/versioning standard. External stakeholder validation remains unperformed.
+
+After baseline, record material changes as CRs, evaluate traceability impact, and update approved affected records together. Document versions are independent of software versions; minor approved requirement revisions use v1.1, major baseline revisions v2.0. Editorial corrections are ordinary documentation commits. The dashboard CR exercise did not change scope; FR-OBS-007 and US-OBS-006 remain Could / post-MVP.
