@@ -422,5 +422,10 @@ FodyWeavers.xsd
 *.msm
 *.msp
 
+# Environment secrets
+.env
+.env.*
+!.env.example
+
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
