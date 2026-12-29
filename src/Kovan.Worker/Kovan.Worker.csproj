@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-Kovan.Worker-8e6610aa-4958-4358-9b16-669bda8b9893</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kovan.Application\Kovan.Application.csproj" />
+    <ProjectReference Include="..\Kovan.Infrastructure\Kovan.Infrastructure.csproj" />
+    <ProjectReference Include="..\Kovan.JobHandlers\Kovan.JobHandlers.csproj" />
+  </ItemGroup>
+</Project>

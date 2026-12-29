@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kovan.Api/Kovan.Api.csproj" />
+    <Project Path="src/Kovan.Application/Kovan.Application.csproj" />
+    <Project Path="src/Kovan.Background/Kovan.Background.csproj" />
+    <Project Path="src/Kovan.Domain/Kovan.Domain.csproj" />
+    <Project Path="src/Kovan.Infrastructure/Kovan.Infrastructure.csproj" />
+    <Project Path="src/Kovan.JobHandlers/Kovan.JobHandlers.csproj" />
+    <Project Path="src/Kovan.Worker/Kovan.Worker.csproj" />
+  </Folder>
+</Solution>
