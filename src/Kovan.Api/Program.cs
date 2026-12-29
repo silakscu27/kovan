@@ -1,4 +1,13 @@
+using Kovan.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration
+    .GetConnectionString("Kovan")
+    ?? throw new InvalidOperationException(
+        "Connection string 'Kovan' is missing.");
+
+builder.Services.AddInfrastructure(connectionString);
 
 // Add services to the container.
 
