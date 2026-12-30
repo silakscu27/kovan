@@ -8,4 +8,7 @@
     <Project Path="src/Kovan.JobHandlers/Kovan.JobHandlers.csproj" />
     <Project Path="src/Kovan.Worker/Kovan.Worker.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kovan.UnitTests/Kovan.UnitTests.csproj" />
+  </Folder>
 </Solution>
