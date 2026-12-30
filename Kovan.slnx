@@ -9,6 +9,7 @@
     <Project Path="src/Kovan.Worker/Kovan.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Kovan.IntegrationTests/Kovan.IntegrationTests.csproj" />
     <Project Path="tests/Kovan.UnitTests/Kovan.UnitTests.csproj" />
   </Folder>
 </Solution>
