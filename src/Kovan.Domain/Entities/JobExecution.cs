@@ -29,6 +29,12 @@ public sealed class JobExecution
 
     public DateTimeOffset? LeaseExpiresAtUtc { get; private set; }
 
+    public DateTimeOffset? StartedAtUtc { get; private set; }
+
+    public DateTimeOffset? CompletedAtUtc { get; private set; }
+
+    public DateTimeOffset? NextRetryAtUtc { get; private set; }
+
     private JobExecution()
     {
     }
@@ -66,22 +72,151 @@ public sealed class JobExecution
     Guid dispatchId,
     DateTimeOffset nowUtc)
     {
-        if (Status != ExecutionStatus.Scheduled)
+        if (Status is not (
+            ExecutionStatus.Scheduled or
+            ExecutionStatus.RetryScheduled))
+        {
             throw new InvalidOperationException(
-                "Only scheduled executions can be queued.");
+                "Execution cannot be queued from its current state.");
+        }
 
-        if (nowUtc < ScheduledAtUtc)
+        var dueAtUtc = Status == ExecutionStatus.Scheduled
+            ? ScheduledAtUtc
+            : NextRetryAtUtc
+                ?? throw new InvalidOperationException(
+                    "Retry time is missing.");
+
+        if (nowUtc < dueAtUtc)
             throw new InvalidOperationException(
                 "The execution is not due yet.");
 
-        if (dispatchId == Guid.Empty)
+        if (dispatchId == Guid.Empty || dispatchId == DispatchId)
             throw new ArgumentException(
-                "Dispatch ID is required.",
+                "A new dispatch ID is required.",
                 nameof(dispatchId));
 
         Status = ExecutionStatus.Queued;
         DispatchId = dispatchId;
         QueuedAtUtc = nowUtc.ToUniversalTime();
+        NextRetryAtUtc = null;
+    }
+
+    public void RecordHandlerStart(
+    Guid workerId,
+    long ownershipVersion,
+    DateTimeOffset nowUtc)
+    {
+        EnsureCurrentOwnership(
+            workerId,
+            ownershipVersion,
+            nowUtc);
+
+        StartedAtUtc ??= nowUtc.ToUniversalTime();
+    }
+
+    public void MarkSucceeded(
+    Guid workerId,
+    long ownershipVersion,
+    DateTimeOffset nowUtc)
+    {
+        EnsureCurrentOwnership(
+            workerId,
+            ownershipVersion,
+            nowUtc);
+
+        if (StartedAtUtc is null ||
+            nowUtc < StartedAtUtc.Value)
+        {
+            throw new InvalidOperationException(
+                "Execution has not started.");
+        }
+
+        Status = ExecutionStatus.Succeeded;
+        CompletedAtUtc = nowUtc.ToUniversalTime();
+
+        ClearOwnership();
+    }
+
+    private void ClearOwnership()
+    {
+        OwnerId = null;
+        LeaseExpiresAtUtc = null;
+    }
+
+    public void MarkFailed(
+    Guid workerId,
+    long ownershipVersion,
+    DateTimeOffset nowUtc)
+    {
+        EnsureCurrentOwnership(
+            workerId,
+            ownershipVersion,
+            nowUtc);
+
+        Status = ExecutionStatus.Failed;
+        CompletedAtUtc = nowUtc.ToUniversalTime();
+
+        ClearOwnership();
+    }
+
+    public void ScheduleSafeRetry(
+    Guid workerId,
+    long ownershipVersion,
+    DateTimeOffset nowUtc,
+    DateTimeOffset nextRetryAtUtc)
+    {
+        EnsureCurrentOwnership(
+            workerId,
+            ownershipVersion,
+            nowUtc);
+
+        if (AttemptCount >= Snapshot.RetryPolicy.MaxAttempts)
+            throw new InvalidOperationException(
+                "Maximum attempts exceeded.");
+
+        if (nextRetryAtUtc <= nowUtc)
+            throw new ArgumentException(
+                "Retry time must be in the future.",
+                nameof(nextRetryAtUtc));
+
+        Status = ExecutionStatus.RetryScheduled;
+        NextRetryAtUtc = nextRetryAtUtc.ToUniversalTime();
+
+        ClearOwnership();
+    }
+
+    public void RequireRecovery(
+    Guid workerId,
+    long ownershipVersion,
+    DateTimeOffset nowUtc)
+    {
+        EnsureCurrentOwnership(
+            workerId,
+            ownershipVersion,
+            nowUtc);
+
+        MoveToRecoveryRequired();
+    }
+
+    public void RecoverExpiredOwnership(DateTimeOffset nowUtc)
+    {
+        if (Status != ExecutionStatus.Running ||
+            LeaseExpiresAtUtc is null ||
+            LeaseExpiresAtUtc.Value > nowUtc)
+        {
+            throw new InvalidOperationException(
+                "Execution ownership has not expired.");
+        }
+
+        MoveToRecoveryRequired();
+    }
+
+    private void MoveToRecoveryRequired()
+    {
+        OwnershipVersion = checked(OwnershipVersion + 1);
+        Status = ExecutionStatus.RecoveryRequired;
+
+        ClearOwnership();
     }
 
     public ExecutionClaim Claim(
@@ -162,7 +297,11 @@ public sealed class JobExecution
             OwnerId != workerId ||
             OwnershipVersion != ownershipVersion ||
             LeaseExpiresAtUtc is null ||
-            LeaseExpiresAtUtc.Value <= nowUtc)
+            LeaseExpiresAtUtc.Value <= nowUtc ||
+            QueuedAtUtc is null ||
+            nowUtc < QueuedAtUtc.Value ||
+            (StartedAtUtc is not null &&
+             nowUtc < StartedAtUtc.Value))
         {
             throw new InvalidOperationException(
                 "Execution ownership is invalid or expired.");
