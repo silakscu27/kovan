@@ -26,6 +26,9 @@ public sealed class KovanDbContext : DbContext
     public DbSet<JobExecution> JobExecutions
         => Set<JobExecution>();
 
+    public DbSet<ExecutionAttempt> ExecutionAttempts
+        => Set<ExecutionAttempt>();
+
     protected override void OnModelCreating(
         ModelBuilder modelBuilder)
     {
