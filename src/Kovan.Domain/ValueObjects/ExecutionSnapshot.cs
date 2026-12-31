@@ -4,13 +4,17 @@ namespace Kovan.Domain.ValueObjects;
 
 public sealed record ExecutionSnapshot
 {
-    public string HandlerKey { get; }
+    public string HandlerKey { get; private set; } = string.Empty;
 
-    public string Payload { get; }
+    public string Payload { get; private set; } = string.Empty;
 
-    public RetryPolicy RetryPolicy { get; }
+    public RetryPolicy RetryPolicy { get; private set; } = null!;
 
-    public int TimeoutSeconds { get; }
+    public int TimeoutSeconds { get; private set; }
+
+    private ExecutionSnapshot()
+    {
+    }
 
     private ExecutionSnapshot(
         string handlerKey,
