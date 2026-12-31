@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Kovan.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Kovan.Infrastructure.Persistence;
 
@@ -8,5 +9,23 @@ public sealed class KovanDbContext : DbContext
         DbContextOptions<KovanDbContext> options)
         : base(options)
     {
+    }
+
+    public DbSet<ClientApplication> ClientApplications
+        => Set<ClientApplication>();
+
+    public DbSet<ApiCredential> ApiCredentials
+        => Set<ApiCredential>();
+
+    public DbSet<ApplicationHandler> ApplicationHandlers
+        => Set<ApplicationHandler>();
+
+    protected override void OnModelCreating(
+        ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.ApplyConfigurationsFromAssembly(
+            typeof(KovanDbContext).Assembly);
     }
 }
