@@ -19,7 +19,7 @@ public sealed class PostgreSqlModelFixture : IAsyncLifetime
 
         await using var dbContext = CreateDbContext();
 
-        await dbContext.Database.EnsureCreatedAsync();
+        await dbContext.Database.MigrateAsync();
     }
 
     public KovanDbContext CreateDbContext()

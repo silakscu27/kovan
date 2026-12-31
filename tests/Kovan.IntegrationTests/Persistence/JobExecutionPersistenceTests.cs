@@ -33,7 +33,7 @@ public sealed class JobExecutionPersistenceTests
         await using var dbContext =
             new KovanDbContext(options);
 
-        await dbContext.Database.EnsureCreatedAsync(
+        await dbContext.Database.MigrateAsync(
             cancellationToken);
 
         var now = DateTimeOffset.UtcNow;

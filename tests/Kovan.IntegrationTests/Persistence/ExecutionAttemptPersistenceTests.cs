@@ -32,7 +32,7 @@ public sealed class ExecutionAttemptPersistenceTests
         await using var dbContext =
             new KovanDbContext(options);
 
-        await dbContext.Database.EnsureCreatedAsync(
+        await dbContext.Database.MigrateAsync(
             cancellationToken);
 
         var now = new DateTimeOffset(

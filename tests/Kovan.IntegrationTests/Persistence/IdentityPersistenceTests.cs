@@ -30,7 +30,7 @@ public sealed class IdentityPersistenceTests
         await using var dbContext =
             new KovanDbContext(options);
 
-        await dbContext.Database.EnsureCreatedAsync(
+        await dbContext.Database.MigrateAsync(
             cancellationToken);
 
         var application = ClientApplication.Register(
