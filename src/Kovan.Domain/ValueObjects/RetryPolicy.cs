@@ -2,15 +2,19 @@
 
 public sealed record RetryPolicy
 {
-    public int MaxAttempts { get; }
+    public int MaxAttempts { get; private set; }
 
-    public TimeSpan InitialDelay { get; }
+    public TimeSpan InitialDelay { get; private set; }
 
-    public decimal BackoffMultiplier { get; }
+    public decimal BackoffMultiplier { get; private set; }
 
-    public TimeSpan MaximumDelay { get; }
+    public TimeSpan MaximumDelay { get; private set; }
 
-    public decimal JitterRatio { get; }
+    public decimal JitterRatio { get; private set; }
+
+    private RetryPolicy()
+    {
+    }
 
     public RetryPolicy(
         int maxAttempts,

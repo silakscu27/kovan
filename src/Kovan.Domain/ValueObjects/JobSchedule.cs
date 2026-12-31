@@ -4,11 +4,15 @@ namespace Kovan.Domain.ValueObjects;
 
 public sealed record JobSchedule
 {
-    public ScheduleType Type { get; }
+    public ScheduleType Type { get; private set; }
 
-    public DateTimeOffset? RunAtUtc { get; }
+    public DateTimeOffset? RunAtUtc { get; private set; }
 
-    public string? CronExpression { get; }
+    public string? CronExpression { get; private set; }
+
+    private JobSchedule()
+    {
+    }
 
     private JobSchedule(
         ScheduleType type,

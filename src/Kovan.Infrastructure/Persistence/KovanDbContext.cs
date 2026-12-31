@@ -20,6 +20,9 @@ public sealed class KovanDbContext : DbContext
     public DbSet<ApplicationHandler> ApplicationHandlers
         => Set<ApplicationHandler>();
 
+    public DbSet<JobDefinition> JobDefinitions
+        => Set<JobDefinition>();
+
     protected override void OnModelCreating(
         ModelBuilder modelBuilder)
     {
