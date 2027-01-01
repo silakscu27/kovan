@@ -13,17 +13,19 @@ public sealed class DatabaseMigrationTests(
         // Arrange
         await using var dbContext = fixture.CreateDbContext();
 
+        var cancellationToken = TestContext.Current.CancellationToken;
+
         // Act
         var expectedMigrations = dbContext.Database
             .GetMigrations()
             .ToArray();
 
         var appliedMigrations = (await dbContext.Database
-            .GetAppliedMigrationsAsync())
+            .GetAppliedMigrationsAsync(cancellationToken))
             .ToArray();
 
         var pendingMigrations = await dbContext.Database
-            .GetPendingMigrationsAsync();
+            .GetPendingMigrationsAsync(cancellationToken);
 
         // Assert
         Assert.NotEmpty(expectedMigrations);
